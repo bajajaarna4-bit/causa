@@ -56,7 +56,7 @@ def test_causal_graph_traversal_and_blame() -> None:
             ended_at_ns=310,
         )
     )
-    n3 = g.add_node(
+    g.add_node(
         CausalNode(
             node_id="n3",
             kind=NodeKind.MODEL_INFER,

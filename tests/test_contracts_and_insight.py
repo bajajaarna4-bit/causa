@@ -54,9 +54,11 @@ def test_contracts_inline_and_raise() -> None:
         on_violation="raise",
     )
     strict_graph = CausalGraph(run_id="strict-run")
-    with strict_graph.activate(contract_engine=strict_engine):
-        with pytest.raises(ContractViolationError):
-            record("bad_step", output=-5)
+    with (
+        strict_graph.activate(contract_engine=strict_engine),
+        pytest.raises(ContractViolationError),
+    ):
+        record("bad_step", output=-5)
 
 
 def test_insight_summary_critical_path_and_diff() -> None:

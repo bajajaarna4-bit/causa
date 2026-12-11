@@ -43,7 +43,7 @@ def collective_op(
     tensor: Any = None,
     metadata: dict[str, Any] | None = None,
 ) -> Iterator[SpanHandle]:
-    """Trace a distributed collective (AllReduce, AllGather, ReduceScatter) for straggler analysis."""
+    """Trace a distributed collective (AllReduce, AllGather, ReduceScatter) for stragglers."""
     meta = dict(metadata or {})
     meta["world_size"] = world_size
     with span(

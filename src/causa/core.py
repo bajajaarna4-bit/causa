@@ -6,9 +6,9 @@ import hashlib
 import json
 import uuid
 from collections import deque
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field, is_dataclass
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from causa.trace import _GraphActivation
 
 
-class NodeKind(str, Enum):
+class NodeKind(StrEnum):
     """Canonical execution node categories across AI agents, training, and multimodal systems."""
 
     AGENT_STEP = "agent_step"
@@ -40,7 +40,7 @@ class NodeKind(str, Enum):
             return cls.CUSTOM
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Severity levels for executable contract verdicts."""
 
     INFO = "info"

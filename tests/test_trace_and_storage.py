@@ -56,9 +56,12 @@ def test_async_tracing() -> None:
 def test_span_captures_error() -> None:
     graph = CausalGraph(run_id="err-run")
 
-    with graph.activate(), pytest.raises(ValueError, match="bad input"):
-        with span("failing_op", kind=NodeKind.CUSTOM, inputs={"x": -1}):
-            raise ValueError("bad input")
+    with (
+        graph.activate(),
+        pytest.raises(ValueError, match="bad input"),
+        span("failing_op", kind=NodeKind.CUSTOM, inputs={"x": -1}),
+    ):
+        raise ValueError("bad input")
 
     assert len(graph) == 1
     assert graph.nodes[0].failed

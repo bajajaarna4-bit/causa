@@ -34,7 +34,9 @@ class Contract(Protocol):
         ...
 
 
-def _matches_kind(node: CausalNode, applies_to: NodeKind | str | Sequence[NodeKind | str] | None) -> bool:
+def _matches_kind(
+    node: CausalNode, applies_to: NodeKind | str | Sequence[NodeKind | str] | None
+) -> bool:
     if applies_to is None:
         return True
     if isinstance(applies_to, (NodeKind, str)):
@@ -116,7 +118,12 @@ class EnergyBudget:
     def evaluate(self, node: CausalNode, context: Mapping[str, Any]) -> Verdict:
         res = node.resources
         if res is None:
-            return Verdict(contract_name=self.name, passed=True, severity=self.severity, node_id=node.node_id)
+            return Verdict(
+                contract_name=self.name,
+                passed=True,
+                severity=self.severity,
+                node_id=node.node_id,
+            )
 
         reasons: list[str] = []
         evidence: dict[str, Any] = {}
