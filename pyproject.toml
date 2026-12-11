@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "causa"
+version = "0.1.0"
+description = "Causal provenance, executable contracts, and living system insight for AI agents, large-scale training, and multimodal pipelines."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "causa contributors" },
+]
+keywords = [
+    "ai-agents",
+    "provenance",
+    "causal-tracing",
+    "observability",
+    "distributed-training",
+    "multimodal",
+    "reproducibility",
+    "contracts",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+causa = "causa.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+torch = [
+    "torch>=2.2.0",
+]
+numpy = [
+    "numpy>=1.26.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/causa-ai/causa"
+Repository = "https://github.com/causa-ai/causa"
+Issues = "https://github.com/causa-ai/causa/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/causa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+disallow_untyped_defs = true
+packages = ["causa"]
+mypy_path = "src"
